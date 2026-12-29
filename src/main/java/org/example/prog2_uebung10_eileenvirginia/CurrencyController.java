@@ -4,7 +4,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable; import javafx.scene.control.ComboBox; import javafx.scene.control.Label; import javafx.scene.control.TextField; import java.net.URL;
 import java.util.ResourceBundle;
 
-public class CurrencyController {
+public class CurrencyController implements Initializable{
     @FXML
     private TextField amountField;
     @FXML
@@ -17,7 +17,8 @@ public class CurrencyController {
     public void initialize(URL url, ResourceBundle resourceBundle) { // Model initialisieren
         model = new CurrencyModel();
 // ComboBoxen mit verfügbaren Währungen füllen
-        sourceCurrencyBox.getItems().addAll(model.getAvailableCurrencies()); targetCurrencyBox.getItems().addAll(model.getAvailableCurrencies());
+        sourceCurrencyBox.getItems().addAll(model.getAvailableCurrencies());
+        targetCurrencyBox.getItems().addAll(model.getAvailableCurrencies());
 // Standardwerte setzen (optional)
         sourceCurrencyBox.setValue("EUR");
         targetCurrencyBox.setValue("USD");
@@ -49,4 +50,13 @@ public class CurrencyController {
         } catch (IllegalArgumentException e) {
             resultLabel.setText("Fehler: " + e.getMessage());
         }
-    }}
+    }
+    @FXML
+    private void handleSwap(){
+        String source = sourceCurrencyBox.getValue();
+        String target = targetCurrencyBox.getValue();
+        sourceCurrencyBox.setValue(target);
+        targetCurrencyBox.setValue(source);
+    }
+
+}
