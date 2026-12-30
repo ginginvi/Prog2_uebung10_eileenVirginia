@@ -22,6 +22,7 @@ public class CurrencyController implements Initializable{
 // Standardwerte setzen (optional)
         sourceCurrencyBox.setValue("EUR");
         targetCurrencyBox.setValue("USD");
+        autoRefresh();
     }
     @FXML
     private void handleConvert() {
@@ -57,6 +58,14 @@ public class CurrencyController implements Initializable{
         String target = targetCurrencyBox.getValue();
         sourceCurrencyBox.setValue(target);
         targetCurrencyBox.setValue(source);
+    }
+
+    @FXML
+    private void autoRefresh(){
+        //Listener auf Textfeld und Comboboxen
+        amountField.textProperty().addListener((obs, oldVal, newVal) -> handleConvert());
+        sourceCurrencyBox.valueProperty().addListener((obs, oldVal, newVal) -> handleConvert());
+        targetCurrencyBox.valueProperty().addListener((obs,oldVal, newVal) -> handleConvert());
     }
 
 }
