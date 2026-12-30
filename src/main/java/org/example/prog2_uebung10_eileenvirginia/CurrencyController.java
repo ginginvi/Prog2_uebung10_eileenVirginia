@@ -1,7 +1,9 @@
 package org.example.prog2_uebung10_eileenvirginia;
 
 import javafx.fxml.FXML;
-import javafx.fxml.Initializable; import javafx.scene.control.ComboBox; import javafx.scene.control.Label; import javafx.scene.control.TextField; import java.net.URL;
+import javafx.fxml.Initializable;
+import javafx.scene.control.CheckBox;
+import javafx.scene.control.ComboBox; import javafx.scene.control.Label; import javafx.scene.control.TextField; import java.net.URL;
 import java.util.ResourceBundle;
 
 public class CurrencyController implements Initializable{
@@ -10,6 +12,7 @@ public class CurrencyController implements Initializable{
     @FXML
     private ComboBox<String> sourceCurrencyBox; @FXML
     private ComboBox<String> targetCurrencyBox; @FXML
+    private CheckBox autoRefreshCheckbox; @FXML
     private Label resultLabel;
     private CurrencyModel model;
 
@@ -63,9 +66,12 @@ public class CurrencyController implements Initializable{
     @FXML
     private void autoRefresh(){
         //Listener auf Textfeld und Comboboxen
-        amountField.textProperty().addListener((obs, oldVal, newVal) -> handleConvert());
-        sourceCurrencyBox.valueProperty().addListener((obs, oldVal, newVal) -> handleConvert());
-        targetCurrencyBox.valueProperty().addListener((obs,oldVal, newVal) -> handleConvert());
+        amountField.textProperty().addListener((obs, oldVal, newVal) -> {
+                if(autoRefreshCheckbox != null && autoRefreshCheckbox.isSelected()){handleConvert();}});
+        sourceCurrencyBox.valueProperty().addListener((obs, oldVal, newVal) -> {
+            if(autoRefreshCheckbox != null && autoRefreshCheckbox.isSelected()){handleConvert();}});
+        targetCurrencyBox.valueProperty().addListener((obs,oldVal, newVal) -> {
+            if(autoRefreshCheckbox != null && autoRefreshCheckbox.isSelected()){handleConvert();}});
     }
 
 }
